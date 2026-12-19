@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.pisee.music"
-    compileSdk = 37
+    compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     // GeckoView includes large native libraries for multiple CPU architectures.
@@ -24,8 +24,8 @@ android {
         applicationId = "com.pisee.music"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.6.1"
+        versionCode = 9
+        versionName = "1.6.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

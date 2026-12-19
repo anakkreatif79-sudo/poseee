@@ -54,7 +54,7 @@ Pisee adalah aplikasi Android Kotlin dengan GeckoView untuk menjalankan YouTube 
 
 Build menggunakan ABI splits karena GeckoView membawa library native yang sangat besar untuk beberapa arsitektur prosesor. Setiap file yang dihasilkan merupakan APK mandiri dan hanya membawa library untuk satu ABI. `minSdk = 26` berarti batas minimum tetap Android 8.0 Oreo; jangan turunkan `minSdk` karena GeckoView versi ini mensyaratkan API 26.
 
-Workflow memakai JDK 17, Gradle 9.3.1, Android SDK API 37 / Build Tools 36.0.0, mengunduh Firefox XPI resmi uBlock Origin dan memverifikasi digest SHA-256, lalu menjalankan `assembleDebug`. Gradle Wrapper JAR dibuat otomatis oleh workflow sebelum build.
+Workflow memakai JDK 17, Gradle 9.3.1, Android SDK API 36 / Build Tools 36.0.0, mengunduh Firefox XPI resmi uBlock Origin dan memverifikasi digest SHA-256, lalu menjalankan `assembleDebug`. Gradle Wrapper JAR dibuat otomatis oleh workflow sebelum build.
 
 ## Pemeriksaan v2.7
 
@@ -63,7 +63,7 @@ Workflow memakai JDK 17, Gradle 9.3.1, Android SDK API 37 / Build Tools 36.0.0, 
 - Build Gradle belum dapat dijalankan di lingkungan penyusunan ini: Android SDK tidak tersedia dan ZIP awal tidak menyertakan `gradle-wrapper.jar`. Workflow GitHub memasang Gradle 9.3.1 dan membuat wrapper sebelum compile.
 - Belum ada pengujian di perangkat fisik; verifikasi perekaman WebM, alarm saat layar mati, dan sinkronisasi chord tetap perlu dilakukan lewat APK pada perangkat.
 
-AGP 9.1.1 cocok dengan Gradle 9.3.1, Build Tools 36.0.0, JDK 17, dan API 37.0 menurut matriks kompatibilitas Android resmi. <https://developer.android.com/build/releases/agp-9-1-0-release-notes>
+AGP 9.1.1 mendukung API 37.0 dan lebih rendah; workflow ini sengaja memakai platform SDK API 36 karena paket API 37 tidak ditemukan pada SDK repository runner yang dipakai. <https://developer.android.com/build/releases/agp-9-1-0-release-notes>
 
 ## Referensi UI dan prompt kelanjutan
 
