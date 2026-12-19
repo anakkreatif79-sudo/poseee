@@ -1,0 +1,54 @@
+/* Scoped styling for Pisee Creator additions. */
+#pisee-advanced-panel .pc-chord-editor,
+#pisee-advanced-panel .pc-creator-section,
+#pisee-advanced-panel .pc-alarm-section { margin-top: 14px; }
+#pisee-advanced-panel .pc-live-state,
+#pisee-advanced-panel .pc-count-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  min-height: 27px; padding: 5px 10px; border-radius: 999px;
+  color: var(--pa-muted, #a7a7b2); background: rgba(128,128,140,.12);
+  font-size: 11px; font-weight: 650;
+}
+#pisee-advanced-panel .pc-chord-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: end; }
+#pisee-advanced-panel .pc-chord-entry .pa-primary { min-height: 45px; white-space: nowrap; }
+#pisee-advanced-panel .pc-live-preview {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 16px 0;
+  padding: 20px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px;
+  background: linear-gradient(140deg, rgba(236,75,120,.15), rgba(128,90,180,.12));
+}
+#pisee-advanced-panel .pc-live-preview small { color: var(--pa-muted, #a7a7b2); font-size: 10px; letter-spacing: .14em; font-weight: 750; }
+#pisee-advanced-panel .pc-live-preview strong { font-size: 34px; line-height: 1.1; color: var(--pa-text, #fff); }
+#pisee-advanced-panel .pc-live-preview span { color: var(--pa-muted, #a7a7b2); font-size: 11px; }
+#pisee-advanced-panel .pc-marker-heading { display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px; font-size: 13px; }
+#pisee-advanced-panel .pc-marker-heading span { color: var(--pa-muted, #a7a7b2); font-size: 11px; }
+#pisee-advanced-panel .pc-marker-list { display:grid; gap:7px; }
+#pisee-advanced-panel .pc-marker-row { display:grid; grid-template-columns: 82px 1fr 32px; gap:10px; align-items:center; padding: 9px 10px; border-radius: 12px; background: rgba(128,128,140,.10); }
+#pisee-advanced-panel .pc-marker-row time { color: var(--pa-muted, #a7a7b2); font-size: 11px; font-variant-numeric: tabular-nums; }
+#pisee-advanced-panel .pc-marker-row strong { font-size: 14px; }
+#pisee-advanced-panel .pc-marker-row button { width: 30px; height: 30px; border: 0; border-radius: 50%; color: inherit; background: rgba(128,128,140,.16); font-size: 20px; }
+#pisee-advanced-panel .pc-creator-track { display:flex; flex-direction:column; gap:4px; margin:12px 0; padding:13px 14px; border-radius:14px; background:rgba(128,128,140,.10); }
+#pisee-advanced-panel .pc-creator-track strong { font-size:14px; }
+#pisee-advanced-panel .pc-creator-track span { color:var(--pa-muted, #a7a7b2); font-size:12px; }
+#pisee-advanced-panel .pc-creator-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+#pisee-advanced-panel .pc-creator-actions button { flex:1 1 145px; min-height:42px; }
+#pisee-advanced-panel .pc-record-status,
+#pisee-advanced-panel .pc-alarm-status { margin-top:10px; padding:10px 12px; border-radius:12px; color:var(--pa-muted, #a7a7b2); background:rgba(128,128,140,.09); font-size:11px; line-height:1.5; }
+#pisee-advanced-panel .pc-alarm-dot { width:9px; height:9px; flex:0 0 auto; border-radius:50%; background:#888; }
+#pisee-advanced-panel .pc-alarm-dot.active { background:#4bd18b; box-shadow:0 0 0 4px rgba(75,209,139,.12); }
+#pisee-advanced-panel .pc-alarm-section select,
+#pisee-advanced-panel .pc-alarm-section input { width:100%; box-sizing:border-box; }
+#pisee-chord-overlay {
+  position:absolute; z-index:30; left:50%; bottom:calc(112px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%, 8px); opacity:0; pointer-events:none; display:flex; flex-direction:column;
+  align-items:center; gap:2px; min-width:66px; padding:8px 15px; border-radius:15px;
+  color:#fff; background:rgba(18,18,24,.76); border:1px solid rgba(255,255,255,.17);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); transition:opacity .16s ease,transform .16s ease;
+}
+#pisee-chord-overlay.visible { opacity:1; transform:translate(-50%,0); }
+#pisee-chord-overlay small { font-size:8px; letter-spacing:.16em; opacity:.65; font-weight:800; }
+#pisee-chord-overlay strong { font-size:21px; line-height:1.1; font-weight:750; }
+@media (max-width:420px) {
+  #pisee-advanced-panel .pc-chord-entry { grid-template-columns:minmax(0,1fr); }
+  #pisee-advanced-panel .pc-chord-entry .pa-primary { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { #pisee-chord-overlay { transition:none; } }

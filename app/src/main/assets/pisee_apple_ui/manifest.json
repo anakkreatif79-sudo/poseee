@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "Pisee Music Interface",
+  "version": "2.7.0",
+  "description": "Pisee music interface with Indonesian charts, playback controls, synced chord timeline, lyric video creator, local music alarm and library tools.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pisee-ui@pisee.music",
+      "strict_min_version": "120.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "css": [
+        "apple_music.css",
+        "pisee_creator.css"
+      ],
+      "js": [
+        "apple_music.js",
+        "pisee_features.js",
+        "pisee_advanced.js",
+        "pisee_creator.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    "visibility.js"
+  ],
+  "permissions": [
+    "https://lrclib.net/*",
+    "https://open.spotify.com/*",
+    "https://music.apple.com/*",
+    "https://*.deezer.com/*",
+    "https://*.tidal.com/*",
+    "https://*.amazon.com/*",
+    "https://api.listenbrainz.org/*",
+    "nativeMessaging",
+    "https://rss.applemarketingtools.com/*",
+    "https://itunes.apple.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  }
+}
