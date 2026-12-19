@@ -225,11 +225,13 @@ class CarMediaLibraryService : MediaLibraryService() {
                     .setIsBrowsable(false)
                     .setIsPlayable(true)
                 if (artwork != null) metadata.setArtworkUri(artwork)
-                result += MediaItem.Builder()
-                    .setMediaId("$SONG_PREFIX$id")
-                    .setUri(uri)
-                    .setMediaMetadata(metadata.build())
-                    .build()
+                result.add(
+                    MediaItem.Builder()
+                        .setMediaId("$SONG_PREFIX$id")
+                        .setUri(uri)
+                        .setMediaMetadata(metadata.build())
+                        .build()
+                )
             }
         }
         return result
@@ -278,7 +280,7 @@ class CarMediaLibraryService : MediaLibraryService() {
                     .setFolderType(MediaMetadata.FOLDER_TYPE_ALBUMS)
                     .setArtworkUri(ContentUris.withAppendedId(ALBUM_ART_URI, id))
                     .build()
-                result += MediaItem.Builder().setMediaId("$ALBUM_PREFIX$id").setMediaMetadata(meta).build()
+                result.add(MediaItem.Builder().setMediaId("$ALBUM_PREFIX$id").setMediaMetadata(meta).build())
             }
         }
         return result
@@ -306,7 +308,7 @@ class CarMediaLibraryService : MediaLibraryService() {
                     .setIsPlayable(false)
                     .setFolderType(MediaMetadata.FOLDER_TYPE_ARTISTS)
                     .build()
-                result += MediaItem.Builder().setMediaId("$ARTIST_PREFIX$id").setMediaMetadata(meta).build()
+                result.add(MediaItem.Builder().setMediaId("$ARTIST_PREFIX$id").setMediaMetadata(meta).build())
             }
         }
         return result

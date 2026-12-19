@@ -73,3 +73,8 @@ AGP 9.1.1 cocok dengan Gradle 9.3.1, Build Tools 36.0.0, JDK 17, dan API 37.0 me
 - `IMPLEMENTATION-v2.7.md` merinci file yang diubah, fitur yang masuk, dan batasan pengujian.
 
 Catatan: repositori clone komunitas bukan source resmi Apple Music. Target desain Pisee adalah kemiripan visual tinggi dengan pengujian screenshot; jangan mengklaim identik 100% tanpa verifikasi di perangkat.
+
+
+## Build fix v2.7.1
+
+The Kotlin compiler/metadata mismatch reported by GitHub Actions is addressed by pinning Kotlin Gradle Plugin 2.4.21 and configuring the AGP 9 compatibility opt-out. See `BUILD-FIX-2.7.1.md` for the exact cause, changes, and verification limits.

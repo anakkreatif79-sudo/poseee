@@ -201,3 +201,7 @@ Pengguna menginginkan hasil siap pakai dan source lengkap. Jangan meminta ulang 
 ## Backlog setelah v2.7
 
 Prioritaskan item ini berikutnya tanpa mengklaim selesai sebelum implementasi dan pengujian: alarm musik native memakai AlarmManager/foreground media service; provider word-level lyrics resmi dan terjemahan opt-in; video lirik dengan timecode kata nyata jika penyedia menyediakannya; perbaikan impor playlist Apple Music yang memerlukan developer token/otorisasi; Last.fm OAuth; Listen Together backend; Android Auto integration tests; podcast feed; pilihan ikon aplikasi Android via activity-alias yang diuji; dan audit tombol/halaman satu per satu. Jangan scraping layanan atau melewati DRM.
+
+
+## Latest build failure and fix (v2.7.1)
+The last GitHub Actions log reported Kotlin metadata mismatch: Cast Framework dependency metadata 2.4.0 / kotlin-stdlib 2.4.21 was being compiled by Kotlin compiler 2.2.0. The source now pins `org.jetbrains.kotlin.android` 2.4.21, sets `android.builtInKotlin=false` and `android.newDsl=false`, uses `compileSdk = 37`, aligns Kotlin JVM target 17 with Java 17, changes workflow SDK package to `platforms;android-37`, and uses `.add(...)` in three mutable-list locations. See `BUILD-FIX-2.7.1.md`. This patch has not been fully built here; run GitHub Actions and fix any remaining true compile errors before claiming APK success.
